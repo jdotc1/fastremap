@@ -8,6 +8,10 @@ on:
     branches:
       - "*"
 
+# Test jobs only need repository read access.
+permissions:
+  contents: read
+
 jobs:
   run_tests:
     name: Test ${{ matrix.os }} Python ${{ matrix.python-version }}
@@ -27,6 +31,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Install build dependencies (Windows)
         if: runner.os == 'Windows'
